@@ -12,7 +12,7 @@ use App\Models\Province;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Kavist\RajaOngkir\Facades\RajaOngkir;
+use App\Support\RajaOngkir;
 use Haruncpi\LaravelIdGenerator\IdGenerator;
 
 class CheckoutController extends Controller
@@ -51,7 +51,7 @@ class CheckoutController extends Controller
             'destination'    => $destination,
             'weight'    => $weight,
             'courier'    => $courier,
-        ])->get();
+        ]);
 
         // dd($courier, $weight, $destination, $postal_code);
         return response()->json($cost);
