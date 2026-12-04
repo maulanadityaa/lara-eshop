@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\City;
 use App\Models\Province;
 use Illuminate\Database\Seeder;
-use Kavist\RajaOngkir\Facades\RajaOngkir;
+use App\Support\RajaOngkir;
 
 class LocationsSeeder extends Seeder
 {
@@ -16,13 +16,13 @@ class LocationsSeeder extends Seeder
      */
     public function run()
     {
-        $daftarProvinsi = RajaOngkir::provinsi()->all();
+        $daftarProvinsi = RajaOngkir::provinsi();
         foreach ($daftarProvinsi as $provinceRow) {
             Province::create([
                 'province_id' => $provinceRow['province_id'],
                 'name'        => $provinceRow['province'],
             ]);
-            $daftarKota = RajaOngkir::kota()->dariProvinsi($provinceRow['province_id'])->get();
+            $daftarKota = RajaOngkir::kota((int) $provinceRow['province_id']);
             foreach ($daftarKota as $cityRow) {
                 City::create([
                     'province_id'   => $provinceRow['province_id'],
